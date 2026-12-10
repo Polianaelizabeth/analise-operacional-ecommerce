@@ -14,6 +14,15 @@ A operação precisava identificar onde estava perdendo receita, quais estados a
 * **SQL (SQLite):** Modelagem relacional (`ecommerce.db`) e consultas analíticas para responder às perguntas de gestão (`analise-sql.py`).
 * **OpenPyXL:** Automação de relatório executivo formatado em Excel (`relatorio_executivo_ecommerce.xlsx`) dividido por abas gerenciais.
 * **Git & GitHub:** Versionamento de código e documentação.
+---
+
+### 📊 Dashboard Executivo — Power BI
+Painel interativo desenvolvido no **Power BI Desktop** a partir da base tratada (`vendas_ecommerce_limpo.csv`), consolidando KPIs financeiros e operacionais:
+* **ETL e Tipagem:** Tratamento de separadores decimais e hierarquia temporal via **Power Query**.
+* **Medidas DAX:** Criação de métricas dinâmicas (`Faturamento Entregue`, `Receita Perdida`, `Total Pedidos` e `Prazo Médio de Entrega`) utilizando `CALCULATE`, `SUM`, `AVERAGE` e `COUNTROWS`.
+* **Análise Visual:** Acompanhamento de receita por categoria, SLA logístico por UF, sazonalidade mensal e segmentação cruzada por categoria e status do pedido.
+
+![Dashboard Power BI](imagens/power_bi1.png)
 
 ---
 
