@@ -21,7 +21,7 @@ df["uf_destino"] = df["uf_destino"].str.strip().str.upper()
 # padronização de datas
 df["data_pedido"] = pd.to_datetime(df["data_pedido"], dayfirst= True, format= "mixed") 
 
-# tratando valores nulos. Como visto no print "valores nulos por coluna:", a unica coluna com valores nulos é a valor_frete. Então vamos tratá-las de duas maneiras: onde tem cumpom de frete grátis, será colocado o valor 0.0. onde não tem o cumpom será colocado uma mediana do frete daquela UF
+# tratando valores nulos. Como visto no print "valores nulos por coluna:", a única coluna com valores nulos é a valor_frete. Então vamos tratá-las de duas maneiras: onde tem cupom de frete grátis, será colocado o valor 0.0. onde não tem o cupom será colocado uma mediana do frete daquela UF
 
 print(df["cupom_desconto"].value_counts())
 df.loc[df["cupom_desconto"] == "FRETEGRATIS", "valor_frete"] = df["valor_frete"].fillna(0.0)
@@ -30,7 +30,7 @@ df["valor_frete"] = df["valor_frete"].fillna(df.groupby("uf_destino")["valor_fre
 # adicionando coluna de valor total: produto mais frete
 df["valor_total"] = (df["valor_frete"] + df["valor_produto"]).round(2)
 
-# visualizando dados depos da limpeza
+# visualizando dados depois da limpeza
 
 print(df.head(15))
 print("--valores depois da limpeza--")
